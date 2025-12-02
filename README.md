@@ -1,44 +1,72 @@
-# YouTube Reklamsız Video İndirici 🎥
+# StreamSave 🎥
 
-Bu proje, YouTube videolarını hızlı, reklamsız ve kolay bir şekilde bilgisayarınıza indirmenizi sağlayan açık kaynaklı bir araçtır. İster yüksek çözünürlüklü video, ister sadece ses dosyası olarak indirme yapmanıza olanak tanır.
+YouTube videolarını ve ses dosyalarını indirmek için geliştirilmiş, modern, hızlı ve kullanıcı dostu bir web uygulaması.
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Active-success)
+![Project Status](https://img.shields.io/badge/status-active-success.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
-## 🌟 Özellikler
+## 🚀 Özellikler
 
-* **Reklamsız İndirme:** Videoları direkt dosya olarak indirerek reklamlara takılmadan izleyin.
-* **Format Seçeneği:** Videoları (MP4) veya sadece sesi (MP3) indirebilme.
-* **Çözünürlük Seçimi:** Desteklenen en yüksek kalitede (720p, 1080p vb.) indirme imkanı.
-* **Hızlı ve Hafif:** Gereksiz arayüz karmaşası olmadan, doğrudan amaca yönelik çalışır.
+*   **Format Desteği:** Videoları **MP4** veya sadece ses olarak **MP3** formatında indirme.
+*   **Akıllı Ayna (Smart Mirror) Sistemi:** Uygulama, arka planda birden fazla API sunucusu (Mirror) ile haberleşir. Bir sunucu yanıt vermezse otomatik olarak diğerine geçiş yapar (Failover), böylece kesintisiz hizmet sağlar.
+*   **Anlık Önizleme:** Link yapıştırıldığı anda video başlığı, küçük resmi (thumbnail), süresi ve yazar bilgisi otomatik olarak çekilir.
+*   **Modern UI/UX:** Tailwind CSS ile hazırlanmış şık, karanlık mod (Dark Mode) uyumlu ve responsive arayüz.
+*   **İlerleme Simülasyonu:** Kullanıcıya işlemin durumu hakkında görsel geri bildirim veren animasyonlu durum çubukları.
+*   **Türkçe Dil Desteği:** Tamamen Türkçe arayüz.
 
-## 🛠️ Kurulum
+## 🛠 Teknoloji Yığını
 
-Projeyi bilgisayarınızda çalıştırmak için aşağıdaki adımları izleyin.
+Bu proje aşağıdaki teknolojiler kullanılarak geliştirilmiştir:
 
-### Ön Gereksinimler
+*   **Framework:** React 19
+*   **Dil:** TypeScript
+*   **Stil:** Tailwind CSS
+*   **İkonlar:** Lucide React
+*   **Derleyici:** Vite (Varsayılan yapı)
 
-* Bilgisayarınızda [Python](https://www.python.org/downloads/) yüklü olmalıdır.
+## 🔌 API ve Servisler
 
-### Adım Adım Kurulum
+Uygulama tamamen Frontend (istemci taraflı) çalışır ve herhangi bir Backend sunucusuna ihtiyaç duymaz. Gücünü halka açık API'lerden alır:
 
-1.  **Projeyi Klonlayın:**
+1.  **Metadata (Bilgi Çekme):** `noembed.com` kullanılarak YouTube video başlığı ve görselleri alınır.
+2.  **Medya İşleme (İndirme):** [Cobalt](https://cobalt.tools/) altyapısını kullanan çeşitli mirror sunucuları kullanılır.
+    *   *Birincil:* `co.wuk.sh`
+    *   *Yedekler:* `api.cobalt.tools`, `cobalt.uwu-network.tech` vb.
+
+## 📂 Proje Yapısı
+
+```text
+/
+├── index.html              # HTML Giriş noktası
+├── index.tsx               # React Render noktası
+├── App.tsx                 # Ana uygulama ve durum yönetimi
+├── types.ts                # TypeScript arayüz tanımları
+├── utils/
+│   └── helpers.ts          # API istekleri, Regex ve Smart Mirror mantığı
+└── components/
+    ├── FormatSelector.tsx  # MP4/MP3 seçim bileşeni
+    ├── VideoPreview.tsx    # Video detay kartı
+    └── ProcessingStatus.tsx # İlerleme çubuğu ve indirme butonu
+```
+
+## 📦 Kurulum ve Çalıştırma
+
+Projeyi yerel ortamınızda çalıştırmak için:
+
+1.  **Projeyi indirin:**
+    Dosyaları bilgisayarınıza kaydedin.
+
+2.  **Bağımlılıkları yükleyin:**
+    Terminali proje klasöründe açın ve şu komutu girin:
     ```bash
-    git clone [https://github.com/al3mdar/Youtube-Reklams-z-Video-ndirme.git](https://github.com/al3mdar/Youtube-Reklams-z-Video-ndirme.git)
-    cd Youtube-Reklams-z-Video-ndirme
+    npm install
     ```
 
-2.  **Gerekli Kütüphaneleri Yükleyin:**
-    Proje için gerekli olan paketleri (örneğin `pytube`, `yt-dlp` vb.) yükleyin:
+3.  **Uygulamayı başlatın:**
     ```bash
-    pip install -r requirements.txt
+    npm run dev
     ```
-    *(Not: Eğer `requirements.txt` dosyası yoksa, kodun içindeki kütüphaneleri `pip install kutuphane_adi` şeklinde manuel yüklemeniz gerekebilir.)*
 
-## 🚀 Kullanım
+## ⚠️ Yasal Uyarı
 
-Uygulamayı başlatmak için terminal veya komut satırında proje dizinine gelin ve aşağıdaki komutu çalıştırın:
-
-```bash
-python main.py
+Bu proje eğitim ve demo amaçlı geliştirilmiştir. Halka açık ve ücretsiz API servislerini kullanır. İndirilen içeriklerin telif hakları ilgili içerik oluşturuculara aittir. YouTube Hizmet Koşullarına ve telif hakkı yasalarına uymak kullanıcının sorumluluğundadır.
