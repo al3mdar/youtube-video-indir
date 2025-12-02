@@ -1,20 +1,44 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# YouTube Reklamsız Video İndirici 🎥
 
-# Run and deploy your AI Studio app
+Bu proje, YouTube videolarını hızlı, reklamsız ve kolay bir şekilde bilgisayarınıza indirmenizi sağlayan açık kaynaklı bir araçtır. İster yüksek çözünürlüklü video, ister sadece ses dosyası olarak indirme yapmanıza olanak tanır.
 
-This contains everything you need to run your app locally.
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Active-success)
 
-View your app in AI Studio: https://ai.studio/apps/drive/1tMQATPx_yrH9xa4aHwJXLpk_FbLf2oeF
+## 🌟 Özellikler
 
-## Run Locally
+* **Reklamsız İndirme:** Videoları direkt dosya olarak indirerek reklamlara takılmadan izleyin.
+* **Format Seçeneği:** Videoları (MP4) veya sadece sesi (MP3) indirebilme.
+* **Çözünürlük Seçimi:** Desteklenen en yüksek kalitede (720p, 1080p vb.) indirme imkanı.
+* **Hızlı ve Hafif:** Gereksiz arayüz karmaşası olmadan, doğrudan amaca yönelik çalışır.
 
-**Prerequisites:**  Node.js
+## 🛠️ Kurulum
 
+Projeyi bilgisayarınızda çalıştırmak için aşağıdaki adımları izleyin.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Ön Gereksinimler
+
+* Bilgisayarınızda [Python](https://www.python.org/downloads/) yüklü olmalıdır.
+
+### Adım Adım Kurulum
+
+1.  **Projeyi Klonlayın:**
+    ```bash
+    git clone [https://github.com/al3mdar/Youtube-Reklams-z-Video-ndirme.git](https://github.com/al3mdar/Youtube-Reklams-z-Video-ndirme.git)
+    cd Youtube-Reklams-z-Video-ndirme
+    ```
+
+2.  **Gerekli Kütüphaneleri Yükleyin:**
+    Proje için gerekli olan paketleri (örneğin `pytube`, `yt-dlp` vb.) yükleyin:
+    ```bash
+    pip install -r requirements.txt
+    ```
+    *(Not: Eğer `requirements.txt` dosyası yoksa, kodun içindeki kütüphaneleri `pip install kutuphane_adi` şeklinde manuel yüklemeniz gerekebilir.)*
+
+## 🚀 Kullanım
+
+Uygulamayı başlatmak için terminal veya komut satırında proje dizinine gelin ve aşağıdaki komutu çalıştırın:
+
+```bash
+python main.py
